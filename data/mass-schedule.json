@@ -1,1 +1,129 @@
-
+[
+  {
+    "date": "2026-11-30",
+    "displayDate": "November 29th/30th",
+    "liturgicalTitle": "First Sunday of Advent",
+    "songs": [
+      {
+        "part": "Entrance",
+        "title": "People Look East",
+        "ref": "Tm 43 / Cp 420 / 225"
+      },
+      {
+        "part": "Psalm",
+        "title": "To You O Lord…",
+        "ref": "Sheet"
+      },
+      {
+        "part": "Alleluia",
+        "title": "Alleluia",
+        "ref": "Tm 928 / Cp 160"
+      },
+      {
+        "part": "Gifts",
+        "title": "Creator Of The Stars",
+        "ref": "Tm 67"
+      },
+      {
+        "part": "Mass",
+        "title": "Mass Of Creation",
+        "ref": "Cp 133-136 / 139-143"
+      },
+      {
+        "part": "Communion",
+        "title": "Ubi Caritas",
+        "ref": "Tm 354 / Cp 521 / 531"
+      },
+      {
+        "part": "Going Forth",
+        "title": "O Come Divine Messiah",
+        "ref": "Tm 44 / Cp 378 / 218"
+      },
+{
+    "date": "2026-12-07",
+    "displayDate": "December 6th/7th",
+    "liturgicalTitle": "Second Sunday of Advent",
+    "songs": [
+      {
+        "part": "Entrance",
+        "title": "O Come O Come Emmanuel",
+        "ref": "Tm 39 / Cp 381 / 210"
+      },
+      {
+        "part": "Psalm",
+        "title": "To You O Lord",
+        "ref": "Sheet"
+      },
+      {
+        "part": "Alleluia",
+        "title": "Alleluia",
+        "ref": "Tm 928 / Cp 160"
+      },
+      {
+        "part": "Gifts",
+        "title": "Like a Shepherd",
+        "ref": "Tm 595 / Cp 358 / 436"
+      },
+      {
+        "part": "Mass",
+        "title": "Mass Of Creation",
+        "ref": "Cp 133-136 / 139-143"
+      },
+      {
+        "part": "Communion",
+        "title": "A Voice Cries Out",
+        "ref": "Tm 46 / Cp 166 / 211"
+      },
+      {
+        "part": "Meditation",
+        "title": "My Soul In Stillness Waits",
+        "ref": "10:30 Choir"
+      },
+      {
+        "part": "Going Forth",
+        "title": "Let The Valleys Be Raised",
+        "ref": "Tm 50"
+      }
+  },
+  {
+    "date": "2026-12-08",
+    "displayDate": "December 8th (Tue) — 7:00 PM",
+    "liturgicalTitle": "Immaculate Conception (Alison)",
+    "songs": [
+      {
+        "part": "Entrance",
+        "title": "Immaculate Mary",
+        "ref": "Tm 208"
+      },
+      {
+        "part": "Psalm",
+        "title": "Responsorial Psalm",
+        "ref": "R+A"
+      },
+      {
+        "part": "Alleluia",
+        "title": "Alleluia",
+        "ref": "R+A"
+      },
+      {
+        "part": "Gifts",
+        "title": "Mary's Song (Reith)",
+        "ref": "Tm 688"
+      },
+      {
+        "part": "Mass",
+        "title": "Mass Of Creation",
+        "ref": "--"
+      },
+      {
+        "part": "Communion",
+        "title": "Hail Mary Gentle Woman",
+        "ref": "Tm"
+      },
+      {
+        "part": "Going Forth",
+        "title": "Hail Holy Queen",
+        "ref": "Tm 213"
+      }
+    ]
+  }
