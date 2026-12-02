@@ -1,174 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Single-Line Track JSON Parser</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBC Music JSON Parsers</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f5f8;
+      color: #1f2937;
+      margin: 0;
+      padding: 2rem 1rem;
       display: flex;
       justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
+      align-items: flex-start;
     }
-    .card {
-      background: #ffffff;
-      padding: 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    .parsers-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 1.5rem;
       width: 100%;
-      max-width: 520px;
-      box-sizing: border-box;
+      max-width: 1050px;
     }
-    .card h2 {
+    .parser-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+    h2 {
       margin-top: 0;
-      color: #333;
+      margin-bottom: 1.25rem;
       font-size: 1.25rem;
-    }
-    .form-group {
-      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
     label {
       display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-      color: #555;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.35rem;
+      color: #374151;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
       font-size: 0.9rem;
+      margin-bottom: 1rem;
+      font-family: inherit;
     }
-    input[type="text"], select {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 6px;
-      box-sizing: border-box;
-      font-size: 0.95rem;
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
     }
-    .row {
-      display: flex;
-      gap: 12px;
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
     }
-    .row .form-group {
-      flex: 1;
+    .song-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 115px 30px;
+      gap: 0.4rem;
+      margin-bottom: 0.45rem;
+      align-items: center;
     }
-    textarea {
-      width: 100%;
-      height: 160px;
-      background: #0f172a;
-      color: #38bdf8;
-      font-family: monospace;
-      padding: 12px;
-      border-radius: 6px;
-      border: none;
-      box-sizing: border-box;
-      resize: vertical;
+    .song-row input {
+      margin-bottom: 0;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.85rem;
     }
-    .btn {
-      width: 100%;
-      padding: 12px;
-      background-color: #10b981;
-      color: white;
+    .remove-btn {
+      background: #fee2e2;
+      color: #b91c1c;
       border: none;
       border-radius: 6px;
-      font-size: 1rem;
-      font-weight: bold;
+      height: 32px;
       cursor: pointer;
-      margin-top: 12px;
+      font-weight: bold;
     }
-    .btn:hover {
-      background-color: #059669;
+    .remove-btn:hover { background: #fecaca; }
+    .add-song-btn {
+      background: #e5e7eb;
+      color: #1f2937;
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 1rem;
     }
+    .add-song-btn:hover { background: #d1d5db; }
+    textarea.json-output {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "Fira Code", Consolas, monospace;
+      font-size: 0.82rem;
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+    .copy-btn {
+      width: 100%;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover { background: #059669; }
   </style>
 </head>
 <body>
 
-<div class="card">
-  <h2>🎵 Single-Line Track JSON Parser</h2>
+  <div class="parsers-wrapper">
 
-  <div class="form-group">
-    <label for="songTitle">Song Title / Name:</label>
-    <input type="text" id="songTitle" placeholder="e.g. Maranatha">
-  </div>
+    <!-- LEFT CARD: EXISTING TRACK JSON PARSER -->
+    <div class="parser-card">
+      <h2>🎵 Single-Line Track JSON Parser</h2>
 
-  <div class="form-group">
-    <label for="mediaUrl">Paste MP3 Filename or YouTube URL:</label>
-    <input type="text" id="mediaUrl" placeholder="https://youtu.be/...">
-  </div>
+      <label for="track-title">Song Title / Name:</label>
+      <input type="text" id="track-title" placeholder="e.g. Maranatha" />
 
-  <div class="row">
-    <div class="form-group">
-      <label for="season">Season:</label>
-      <select id="season">
-        <option value="Advent / Christmas">Advent / Christmas</option>
-        <option value="Lent">Lent</option>
-        <option value="Easter">Easter</option>
-        <option value="Ordinary Time" selected>Ordinary Time</option>
-      </select>
+      <label for="track-source">Paste MP3 Filename or YouTube URL:</label>
+      <input type="text" id="track-source" placeholder="https://youtu.be/..." />
+
+      <div class="row-2">
+        <div>
+          <label for="track-season">Season:</label>
+          <select id="track-season">
+            <option value="Ordinary Time">Ordinary Time</option>
+            <option value="Advent">Advent</option>
+            <option value="Christmas">Christmas</option>
+            <option value="Lent">Lent</option>
+            <option value="Easter">Easter</option>
+            <option value="Holy Week">Holy Week</option>
+          </select>
+        </div>
+        <div>
+          <label for="track-status">Status:</label>
+          <select id="track-status">
+            <option value="current">current</option>
+            <option value="archive">archive</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="track-output">Formatted JSON Output:</label>
+      <textarea id="track-output" class="json-output" readonly></textarea>
+
+      <button class="copy-btn" onclick="copyText('track-output', this)">📋 Copy Code to Clipboard</button>
     </div>
-    <div class="form-group">
-      <label for="status">Status:</label>
-      <select id="status">
-        <option value="current" selected>current</option>
-        <option value="upcoming">upcoming</option>
-        <option value="archive">archive</option>
-      </select>
+
+    <!-- RIGHT CARD: NEW MASS SCHEDULE JSON PARSER -->
+    <div class="parser-card">
+      <h2>📅 Mass Schedule JSON Parser</h2>
+
+      <div class="row-2">
+        <div>
+          <label for="sched-date">Filter Date (YYYY-MM-DD):</label>
+          <input type="date" id="sched-date" />
+        </div>
+        <div>
+          <label for="sched-display">Display Date Heading:</label>
+          <input type="text" id="sched-display" placeholder="e.g. December 13th/14th" />
+        </div>
+      </div>
+
+      <label for="sched-liturgical">Liturgical Title:</label>
+      <input type="text" id="sched-liturgical" placeholder="e.g. Third Sunday of Advent" />
+
+      <label>Songs (Part | Title | Hymnal Ref):</label>
+      <div id="songs-list"></div>
+      <button type="button" class="add-song-btn" onclick="addSongRow('', '', '')">+ Add Song Row</button>
+
+      <label for="sched-output">Formatted Schedule JSON Output:</label>
+      <textarea id="sched-output" class="json-output" readonly></textarea>
+
+      <button class="copy-btn" onclick="copyText('sched-output', this)">📋 Copy Schedule JSON to Clipboard</button>
     </div>
+
   </div>
 
-  <div class="form-group">
-    <label for="jsonOutput">Formatted JSON Output:</label>
-    <textarea id="jsonOutput" readonly></textarea>
-  </div>
+  <script>
+    // --- 1. TRACK PARSER LOGIC ---
+    const trackTitle = document.getElementById('track-title');
+    const trackSource = document.getElementById('track-source');
+    const trackSeason = document.getElementById('track-season');
+    const trackStatus = document.getElementById('track-status');
+    const trackOutput = document.getElementById('track-output');
 
-  <button class="btn" onclick="copyToClipboard()">📋 Copy Code to Clipboard</button>
-</div>
-
-<script>
-  const songTitleInput = document.getElementById('songTitle');
-  const mediaUrlInput = document.getElementById('mediaUrl');
-  const seasonSelect = document.getElementById('season');
-  const statusSelect = document.getElementById('status');
-  const jsonOutput = document.getElementById('jsonOutput');
-
-  function updateJsonOutput() {
-    const rawTitle = songTitleInput.value.trim();
-    const formattedTitle = rawTitle ? `${rawTitle} (Full Recording)` : '';
-    const urlValue = mediaUrlInput.value.trim();
-    const season = seasonSelect.value;
-    const status = statusSelect.value;
-
-    const trackObj = {
-      title: formattedTitle,
-      season: season,
-      status: status
-    };
-
-    // Check if input is a YouTube URL or an MP3 filename
-    if (urlValue.includes('youtube.com') || urlValue.includes('youtu.be')) {
-      trackObj.youtubeUrl = urlValue;
-    } else {
-      trackObj.filename = urlValue;
+    function updateTrackJson() {
+      const title = trackTitle.value.trim();
+      const src = trackSource.value.trim();
+      if (!title && !src) {
+        trackOutput.value = '';
+        return;
+      }
+      const isYoutube = src.includes('youtu');
+      const obj = {
+        title: title,
+        season: trackSeason.value,
+        status: trackStatus.value
+      };
+      if (isYoutube) {
+        obj.youtube = src;
+      } else {
+        obj.file = src;
+      }
+      trackOutput.value = JSON.stringify(obj, null, 2) + ',';
     }
 
-    // Format single object output matching your structure
-    jsonOutput.value = `,\n  ${JSON.stringify(trackObj, null, 2).replace(/\n/g, '\n  ')}`;
-  }
+    [trackTitle, trackSource, trackSeason, trackStatus].forEach(el =>
+      el.addEventListener('input', updateTrackJson)
+    );
 
-  // Event Listeners for live updating
-  songTitleInput.addEventListener('input', updateJsonOutput);
-  mediaUrlInput.addEventListener('input', updateJsonOutput);
-  seasonSelect.addEventListener('change', updateJsonOutput);
-  statusSelect.addEventListener('change', updateJsonOutput);
+    // --- 2. MASS SCHEDULE PARSER LOGIC ---
+    const schedDate = document.getElementById('sched-date');
+    const schedDisplay = document.getElementById('sched-display');
+    const schedLiturgical = document.getElementById('sched-liturgical');
+    const songsList = document.getElementById('songs-list');
+    const schedOutput = document.getElementById('sched-output');
 
-  function copyToClipboard() {
-    jsonOutput.select();
-    document.execCommand('copy');
-  }
-</script>
+    const defaultParts = [
+      { part: 'Entrance', ref: 'Tm ' },
+      { part: 'Psalm', ref: 'Sheet' },
+      { part: 'Alleluia', ref: 'Tm 928 / Cp 160' },
+      { part: 'Gifts', ref: 'Tm ' },
+      { part: 'Mass', ref: 'Cp 133-136 / 139-143' },
+      { part: 'Communion', ref: 'Tm ' },
+      { part: 'Going Forth', ref: 'Tm ' }
+    ];
 
-</body>
-</html>
+    function addSongRow(part = '', title = '', ref = '') {
+      const row = document.createElement('div');
+      row.className = 'song-row';
+      row.innerHTML = `
+        <input type="text" class="s-part" placeholder="Part" value="${part}" />
+        <input type="text" class="s-title" placeholder="Song Title" value="${title}" />
+        <input type="text" class="s-ref" placeholder="Hymnal Ref" value="${ref}" />
+        <button type="button" class="remove-btn" title="Remove row">×</button>
+      `;
+      row.querySelector('.remove-btn').addEventListener('click', () => {
+        row.remove();
+        updateScheduleJson();
+      });
+      row.querySelectorAll('input').forEach(inp =>
+        inp.addEventListener('input', updateScheduleJson)
+      );
+      songsList.appendChild(row);
+      updateScheduleJson();
+    }
+
+    function updateScheduleJson() {
+      const songs = Array.from(songsList.querySelectorAll('.song-row'))
+        .map(row => ({
+          part: row.querySelector('.s-part').value.trim(),
+          title: row.querySelector('.s-title').value.trim(),
+          ref: row.querySelector('.s-ref').value.trim()
+        }))
+        .filter(s => s.part || s.title || s.ref);
+
+      const entry = {
+        date: schedDate.value,
+        displayDate: schedDisplay.value.trim(),
+        liturgicalTitle: schedLiturgical.value.trim(),
+        songs: songs
+      };
+
+      schedOutput.value = JSON.stringify(entry, null, 2) + ',';
+    }
+
+    [schedDate, schedDisplay, schedLiturgical].forEach(el =>
+      el.addEventListener('input', updateScheduleJson)
+    );
+
+    // Pre-populate standard liturgical song parts on load
+    defaultParts.forEach(item => addSongRow(item.part, '', item.ref));
+
+    // --- 3. SHARED CLIPBOARD HELPER ---
+    function copyText(elementId, btn) {
+      const textarea = document.getElementById(elementId);
+      if (!textarea.value) return;
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const original = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+  </script>
 
 </body>
 </html>
