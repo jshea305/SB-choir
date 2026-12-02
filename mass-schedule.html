@@ -41,89 +41,16 @@
   </div>
   
 
-  <div class="grid-container">
+  
 
- <div id="schedule-container"></div>
+ <div class="grid-container" id="schedule-container"></div>
+<script src="js/mass-schedule.js"></script>
+  
 
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const container = document.getElementById('schedule-container');
-    if (!container) return;
 
-    fetch('data/schedule.json')
-      .then(res => res.json())
-      .then(schedule => {
-        container.innerHTML = schedule.map(weekend => `
-          <div class="weekend-card" data-date="${weekend.date}">
-            <div class="card-header">
-              <h2>${weekend.displayDate}</h2>
-              <div class="liturgical-title">${weekend.liturgicalTitle}</div>
-            </div>
-            <div class="song-list">
-              ${weekend.songs.map(song => `
-                <div class="song-item"><span class="part-name">${song.part}</span><span class="song-title">${song.title}</span><span class="hymnal-ref">${song.ref}</span></div>
-              `).join('')}
-            </div>
-          </div>
-        `).join('');
 
-        if (typeof hidePastEvents === 'function') hidePastEvents();
-      })
-      .catch(err => console.error('Error loading schedule:', err));
-  });
-</script>
 
-  <div class="weekend-card" data-date="2026-11-30">
-      <div class="card-header">
-        <h2>November 29th/30th</h2>
-        <div class="liturgical-title">First Sunday of Advent</div>
-      </div>
-      <div class="song-list">
-        <div class="song-item"><span class="part-name">Entrance</span><span class="song-title">People Look East</span><span class="hymnal-ref">Tm 43 / Cp 420 / 225</span></div>
-        <div class="song-item"><span class="part-name">Psalm</span><span class="song-title">To You O Lord…</span><span class="hymnal-ref">Sheet</span></div>
-        <div class="song-item"><span class="part-name">Alleluia</span><span class="song-title">Alleluia</span><span class="hymnal-ref">Tm 928 / Cp 160</span></div>
-        <div class="song-item"><span class="part-name">Gifts</span><span class="song-title">Creator Of The Stars</span><span class="hymnal-ref">Tm 67</span></div>
-        <div class="song-item"><span class="part-name">Mass</span><span class="song-title">Mass Of Creation</span><span class="hymnal-ref">Cp 133-136 / 139-143</span></div>
-        <div class="song-item"><span class="part-name">Communion</span><span class="song-title">Ubi Caritas</span><span class="hymnal-ref">Tm 354 / Cp 521 / 531</span></div>
-        <div class="song-item"><span class="part-name">Going Forth</span><span class="song-title">O Come Divine Messiah</span><span class="hymnal-ref">Tm 44 / Cp 378 / 218</span></div>
-      </div>
-    </div>
 
-  <div class="weekend-card" data-date="2026-12-07">
-      <div class="card-header">
-        <h2>December 6th/7th</h2>
-        <div class="liturgical-title">Second Sunday of Advent</div>
-      </div>
-      <div class="song-list">
-        <div class="song-item"><span class="part-name">Entrance</span><span class="song-title">O Come O Come Emmanuel</span><span class="hymnal-ref">Tm 39 / Cp 381 / 210</span></div>
-        <div class="song-item"><span class="part-name">Psalm</span><span class="song-title">To You O Lord</span><span class="hymnal-ref">Sheet</span></div>
-        <div class="song-item"><span class="part-name">Alleluia</span><span class="song-title">Alleluia</span><span class="hymnal-ref">Tm 928 / Cp 160</span></div>
-        <div class="song-item"><span class="part-name">Gifts</span><span class="song-title">Like a Shepherd</span><span class="hymnal-ref">Tm 595 / Cp 358 / 436</span></div>
-        <div class="song-item"><span class="part-name">Mass</span><span class="song-title">Mass Of Creation</span><span class="hymnal-ref">Cp 133-136 / 139-143</span></div>
-        <div class="song-item"><span class="part-name">Communion</span><span class="song-title">A Voice Cries Out</span><span class="hymnal-ref">Tm 46 / Cp 166 / 211</span></div>
-        <div class="song-item"><span class="part-name">Meditation</span><span class="song-title">My Soul In Stillness Waits</span><span class="hymnal-ref">10:30 Choir</span></div>
-        <div class="song-item"><span class="part-name">Going Forth</span><span class="song-title">Let The Valleys Be Raised</span><span class="hymnal-ref">Tm 50</span></div>
-      </div>
-    </div>
-
-  <div class="weekend-card" data-date="2026-12-08">
-      <div class="card-header">
-        <h2>December 8th (Tue) — 7:00 PM</h2>
-        <div class="liturgical-title">Immaculate Conception (Alison)</div>
-      </div>
-      <div class="song-list">
-        <div class="song-item"><span class="part-name">Entrance</span><span class="song-title">Immaculate Mary</span><span class="hymnal-ref">Tm 208</span></div>
-        <div class="song-item"><span class="part-name">Psalm</span><span class="song-title">Responsorial Psalm</span><span class="hymnal-ref">R+A</span></div>
-        <div class="song-item"><span class="part-name">Alleluia</span><span class="song-title">Alleluia</span><span class="hymnal-ref">R+A</span></div>
-        <div class="song-item"><span class="part-name">Gifts</span><span class="song-title">Mary's Song (Reith)</span><span class="hymnal-ref">Tm 688</span></div>
-        <div class="song-item"><span class="part-name">Mass</span><span class="song-title">Mass Of Creation</span><span class="hymnal-ref">--</span></div>
-        <div class="song-item"><span class="part-name">Communion</span><span class="song-title">Hail Mary Gentle Woman</span><span class="hymnal-ref">Tm</span></div>
-        <div class="song-item"><span class="part-name">Going Forth</span><span class="song-title">Hail Holy Queen</span><span class="hymnal-ref">Tm 213</span></div>
-      </div>
-    </div>
-
-  <!-- Loads tracks.js to trigger hidePastEvents() on DOMContentLoaded -->
-  <script src="js/tracks.js"></script>
 </body>
 </html>
 
