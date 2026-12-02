@@ -2,10 +2,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('schedule-container');
   if (!container) return;
 
+  // Get today's date in local YYYY-MM-DD format
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
   fetch('data/schedule.json')
     .then(res => res.json())
     .then(schedule => {
-      container.innerHTML = schedule.map(weekend => `
+      // Keep only events happening today or in the future
+      const upcoming = schedule.filter(weekend => weekend.date >= today);
+
+      container.innerHTML = upcoming.map(weekend => `
         <div class="weekend-card" data-date="${weekend.date}">
           <div class="card-header">
             <h2>${weekend.displayDate}</h2>
@@ -18,8 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
       `).join('');
-
-      if (typeof hidePastEvents === 'function') hidePastEvents();
     })
     .catch(err => console.error('Error loading schedule:', err));
 });
