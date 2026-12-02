@@ -38,8 +38,10 @@
         "part": "Going Forth",
         "title": "O Come Divine Messiah",
         "ref": "Tm 44 / Cp 378 / 218"
-      },
-{
+      }
+    ]
+  },
+  {
     "date": "2026-12-07",
     "displayDate": "December 6th/7th",
     "liturgicalTitle": "Second Sunday of Advent",
@@ -83,7 +85,9 @@
         "part": "Going Forth",
         "title": "Let The Valleys Be Raised",
         "ref": "Tm 50"
-      },
+      }
+    ]
+  },
   {
     "date": "2026-12-08",
     "displayDate": "December 8th (Tue) — 7:00 PM",
@@ -125,4 +129,7 @@
         "ref": "Tm 213"
       }
     ]
+  }
+]
+
   
