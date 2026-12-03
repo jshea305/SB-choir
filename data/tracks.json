@@ -308,4 +308,12 @@
   { "title": "My Soul in Stillness Waits (Full Recording)", "season": "Advent / Christmas", "status": "current", "youtubeUrl": "https://youtu.be/X5d6Ngf-nDM?si=ihzId2DftzgVnAtT" },
   { "title": "Hymn to Christ the King - Sarah Hart (Full Recording) ", "season": "Ordinary Time", "status": "archived", "youtubeUrl": "https://youtu.be/7dKX1AKohEA?si=HQTE0FKY_7ROE2mh" },
   { "title": "Maranatha (Full Recording)", "season": "Advent / Christmas", "status": "current", "youtubeUrl": "https://youtu.be/4JMIycj7wHg?si=KaOj4UDqYDstK8ab" }
+  { "title": "Carol Of The Bells", "name": "Carol Or The Bells ,Bass.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "Carol Of The Bells", "name": "Carol Of The Bells , Tenor.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "Carol Of The Bells", "name": "Carol Or The Bells ,Alto.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "Carol Of The Bells", "name": "Carol Of The Bells Soprano.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "To You O Lord", "name": "To You O Lord, Soprano.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "To You O Lord", "name": "To You O Lord,Alto.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "To You O Lord", "name": "To You O Lord,Tenor.mp3", "season": "Advent / Christmas", "status": "current" },
+  { "title": "To You O Lord", "name": "To You O Lord, Bass.mp3", "season": "Advent / Christmas", "status": "current" }
 ]
