@@ -11,41 +11,41 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch(SHEET_CSV_URL)
     .then(res => res.text())
     .then(csv => {
-      const rows = parseCSV(csv).slice(1); // Skip Row 1 headers (Row, Column A, Column B, Column C)
+      const rows = parseCSV(csv); // Read starting directly at Row 1
       const schedule = [];
       let currentBlock = null;
 
       rows.forEach(cols => {
-        // Ignore Column A (row numbers); read Columns B, C, D
+        // Read Columns A, B, C directly (0, 1, 2)
+        const colA = (cols[0] || '').trim();
         const colB = (cols[1] || '').trim();
         const colC = (cols[2] || '').trim();
-        const colD = (cols[3] || '').trim();
 
-        // Skip completely blank separator rows (e.g., Row 12)
-        if (!colB && !colC && !colD) return;
+        // Skip completely blank separator rows
+        if (!colA && !colB && !colC) return;
 
-        // A row with text in Column B and empty Columns C & D is either a Date Heading or Liturgical Title
-        if (colB && !colC && !colD) {
-          const parsedDate = extractIsoDate(colB, now);
+        // A row with text in Column A and empty Columns B & C is either a Date Heading or Liturgical Title
+        if (colA && !colB && !colC) {
+          const parsedDate = extractIsoDate(colA, now);
           if (parsedDate) {
             // Start a new weekend/Mass card
             currentBlock = {
               date: parsedDate,
-              displayDate: colB,
+              displayDate: colA,
               liturgicalTitle: '',
               songs: []
             };
             schedule.push(currentBlock);
           } else if (currentBlock && !currentBlock.liturgicalTitle) {
             // Second header line is the Liturgical Title
-            currentBlock.liturgicalTitle = colB;
+            currentBlock.liturgicalTitle = colA;
           }
         } else if (currentBlock) {
           // Song row (Part | Title | Ref)
           currentBlock.songs.push({
-            part: colB,
-            title: colC,
-            ref: colD
+            part: colA,
+            title: colB,
+            ref: colC
           });
         }
       });
