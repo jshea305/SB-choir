@@ -72,58 +72,61 @@ RE1<!DOCTYPE html>
   </div>
 </div>
 
-   <div class="important-dates-wrapper">
-  <div class="important-dates-card">
-    <div class="card important-dates choir-rehearsals-card">
-      <h3 class="rehearsal-title">
-        Current Songs to work on:
-      </h3>
+<main class="tracks-main-layout">
 
-<!-- 1. TOP SECTION: CURRENT TRACKS -->
-<section id="current-tracks-section" style="margin-bottom: 60px;">
-
-  <div id="current-tracks-list" class="current-section-card">
-      <h2 style="text-align: center; margin: 30px 0 20px 0; font-size: 1.5rem; font-weight: 600; color: #1e293b;">
-    Current Songs to work on:
-  </h2>
-    <!-- current tracks render here automatically on page load -->
-  </div>
-</section>
+  <!-- 1. TOP SECTION: CURRENT TRACKS -->
+  <section id="current-tracks-section" class="important-dates-wrapper">
+    <div class="important-dates-card">
+      <div class="card important-dates choir-rehearsals-card">
+        <h3 class="rehearsal-title">Current Songs to work on:</h3>
+        <div id="current-tracks-list" class="current-section-card">
+          <!-- current tracks render here automatically on page load -->
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 2. MIDDLE SECTION: SEARCH & FILTER CONTROLS -->
-<section id="archive-filter-section" class="search-section-card">
-  <h2 style="font-size: 1.15rem; color: #334155; margin-bottom: 12px;">Archive & Track Search</h2>
-  <div class="search-container">
-    <input type="text" id="searchInput" placeholder="Search track titles or composers..." oninput="applyFilters()" />
+  <section id="archive-filter-section" class="search-section-card">
+    <h2 class="archive-search-heading">Archive &amp; Track Search</h2>
+    <div class="search-container">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search track titles or composers..."
+        oninput="applyFilters()"
+        aria-label="Search track titles or composers"
+      />
 
-    <div class="filter-group">
-      <span class="filter-label">SEASON:</span>
-      <button class="filter-btn season-btn active" onclick="setSeason('all', this)">All Seasons</button>
-      <button class="filter-btn season-btn" onclick="setSeason('Ordinary Time', this)">Ordinary Time</button>
-      <button class="filter-btn season-btn" onclick="setSeason('Advent', this)">Advent</button>
-      <button class="filter-btn season-btn" onclick="setSeason('Christmas', this)">Christmas</button>
-      <button class="filter-btn season-btn" onclick="setSeason('Lent/Easter', this)">Lent/Easter</button>
-    </div>
-
-    <div class="filter-group">
-      <span class="filter-label">VOICE:</span>
-      <button class="filter-btn voice-btn active" onclick="setVoice('all', this)">All</button>
-      <button class="filter-btn voice-btn" onclick="setVoice('soprano', this)">Soprano</button>
-      <button class="filter-btn voice-btn" onclick="setVoice('alto', this)">Alto</button>
-      <button class="filter-btn voice-btn" onclick="setVoice('tenor', this)">Tenor</button>
-      <button class="filter-btn voice-btn" onclick="setVoice('bass', this)">Bass</button>
-      <button class="filter-btn voice-btn" onclick="setVoice('full', this)">Full / Instrumental</button>
-    </div>
-  </div>
-</section>
-
-    <!-- 3. BOTTOM SECTION: ARCHIVE TRACKS -->
-    <section id="archive-tracks-section">
-      <div id="archive-tracks-list">
-        <!-- Archive songs render here -->
+      <div class="filter-group" role="group" aria-label="Filter by liturgical season">
+        <span class="filter-label">SEASON:</span>
+        <button type="button" class="filter-btn season-btn active" onclick="setSeason('all', this)">All Seasons</button>
+        <button type="button" class="filter-btn season-btn" onclick="setSeason('Ordinary Time', this)">Ordinary Time</button>
+        <button type="button" class="filter-btn season-btn" onclick="setSeason('Advent', this)">Advent</button>
+        <button type="button" class="filter-btn season-btn" onclick="setSeason('Christmas', this)">Christmas</button>
+        <button type="button" class="filter-btn season-btn" onclick="setSeason('Lent/Easter', this)">Lent/Easter</button>
       </div>
-    </section>
-  </main>
+
+      <div class="filter-group" role="group" aria-label="Filter by voice part">
+        <span class="filter-label">VOICE:</span>
+        <button type="button" class="filter-btn voice-btn active" onclick="setVoice('all', this)">All</button>
+        <button type="button" class="filter-btn voice-btn" onclick="setVoice('soprano', this)">Soprano</button>
+        <button type="button" class="filter-btn voice-btn" onclick="setVoice('alto', this)">Alto</button>
+        <button type="button" class="filter-btn voice-btn" onclick="setVoice('tenor', this)">Tenor</button>
+        <button type="button" class="filter-btn voice-btn" onclick="setVoice('bass', this)">Bass</button>
+        <button type="button" class="filter-btn voice-btn" onclick="setVoice('full', this)">Full / Instrumental</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BOTTOM SECTION: ARCHIVE TRACKS -->
+  <section id="archive-tracks-section" class="archive-results-section">
+    <div id="archive-tracks-list" class="archive-list-card">
+      <!-- Archive songs render here -->
+    </div>
+  </section>
+
+</main>
 
 </body>
 </html>
