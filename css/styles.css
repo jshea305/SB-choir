@@ -612,3 +612,9 @@ color: #0f172a;
   font-size: 0.95rem;
   line-height: 1.7;
 }
+#archive-tracks-section,
+#archive-tracks-list {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
