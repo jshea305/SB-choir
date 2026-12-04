@@ -1,4 +1,4 @@
-RE1<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -13,120 +13,106 @@ RE1<!DOCTYPE html>
   <div class="header-banner">
     <img src="Media/SBC.jpg" alt="St. Bernard Church Choir Header">
   </div>
-<div style="text-align: center; margin: 20px 0;">
-  <a href="mass-schedule.html" style="color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px;">
-    📅 View Fall 2026 Mass Schedule →
-  </a>
-</div>
 
-  <!-- Important Dates Section -->
-<div class="important-dates-wrapper">
-  <div class="important-dates-card">
-    <h2 class="important-dates-title">Important Dates</h2>
-    <div class="dates-list">
-      
-      
-
-      <!-- Christmas Mass -->
-      <div class="date-item" data-date="2026-12-25">
-        <span class="date-col">December 25th</span>
-        <span class="time-col">TBD</span>
-        <span class="event-col">Christmas Mass</span>
-        <span class="dress-col"></span>
-      </div>
-
-    </div>
+  <div style="text-align: center; margin: 20px 0;">
+    <a href="mass-schedule.html" style="color: #2563eb; text-decoration: none; font-weight: 600; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px;">
+      📅 View Fall 2026 Mass Schedule →
+    </a>
   </div>
-</div>
 
-  <!-- Weekly Choir Rehearsals -->
-<div class="important-dates-wrapper">
-  <div class="important-dates-card">
-    <h2 class="important-dates-title">Weekly Choir Rehearsals</h2>
-    <div class="dates-list">
-      
-      
-
-      <!-- Re1 -->
-      <div class="date-item" data-date="2026-1/5">
-        <span class="date-col">Jan 5th</span>
-        <span class="time-col">6:30-8:15</span>
-        <span class="event-col">Rec1</span>
-        <span class="dress-col"></span>
-        <ol class="rehearsal-list">
-          
-      <li>Warm Up</li>
-      <li>City of God</li>
-      <li>You Are Near</li>
-      <li>Hymn to Christ the King</li>
-      <li>Psalm / Alleluia - 33rd Sunday</li>
-      <li>Awaken me O God</li>
-      <li>My Soul in Stillness Waits</li>
-      <li>Star of Advent</li>
-      <li>Waiting in Silence</li>
-       <li>Maranatha</li>
-      </ol>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<main class="tracks-main-layout">
-
-  <!-- 1. TOP SECTION: CURRENT TRACKS -->
-  <section id="current-tracks-section" class="important-dates-wrapper">
-    <div class="important-dates-card">
-      <div class="card important-dates choir-rehearsals-card">
-        <h3 class="rehearsal-title">Current Songs to work on:</h3>
-        <div id="current-tracks-list" class="current-section-card">
-          <!-- current tracks render here automatically on page load -->
+  <!-- 1. IMPORTANT DATES -->
+  <section class="page-section">
+    <div class="section-card">
+      <h2 class="section-card-title">Important Dates</h2>
+      <div class="dates-list">
+        <div class="date-item" data-date="2026-12-25">
+          <span class="date-col">December 25th</span>
+          <span class="time-col">TBD</span>
+          <span class="event-col">Christmas Mass</span>
+          <span class="dress-col"></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. MIDDLE SECTION: SEARCH & FILTER CONTROLS -->
-  <section id="archive-filter-section" class="search-section-card">
-    <h2 class="archive-search-heading">Archive &amp; Track Search</h2>
-    <div class="search-container">
-      <input
-        type="text"
-        id="searchInput"
-        placeholder="Search track titles or composers..."
-        oninput="applyFilters()"
-        aria-label="Search track titles or composers"
-      />
-
-      <div class="filter-group" role="group" aria-label="Filter by liturgical season">
-        <span class="filter-label">SEASON:</span>
-        <button type="button" class="filter-btn season-btn active" onclick="setSeason('all', this)">All Seasons</button>
-        <button type="button" class="filter-btn season-btn" onclick="setSeason('Ordinary Time', this)">Ordinary Time</button>
-        <button type="button" class="filter-btn season-btn" onclick="setSeason('Advent', this)">Advent</button>
-        <button type="button" class="filter-btn season-btn" onclick="setSeason('Christmas', this)">Christmas</button>
-        <button type="button" class="filter-btn season-btn" onclick="setSeason('Lent/Easter', this)">Lent/Easter</button>
-      </div>
-
-      <div class="filter-group" role="group" aria-label="Filter by voice part">
-        <span class="filter-label">VOICE:</span>
-        <button type="button" class="filter-btn voice-btn active" onclick="setVoice('all', this)">All</button>
-        <button type="button" class="filter-btn voice-btn" onclick="setVoice('soprano', this)">Soprano</button>
-        <button type="button" class="filter-btn voice-btn" onclick="setVoice('alto', this)">Alto</button>
-        <button type="button" class="filter-btn voice-btn" onclick="setVoice('tenor', this)">Tenor</button>
-        <button type="button" class="filter-btn voice-btn" onclick="setVoice('bass', this)">Bass</button>
-        <button type="button" class="filter-btn voice-btn" onclick="setVoice('full', this)">Full / Instrumental</button>
+  <!-- 2. WEEKLY CHOIR REHEARSALS -->
+  <section class="page-section">
+    <div class="section-card">
+      <h2 class="section-card-title">Weekly Choir Rehearsals</h2>
+      <div class="dates-list">
+        <div class="date-item" data-date="2027-01-05">
+          <span class="date-col">Jan 5th</span>
+          <span class="time-col">6:30-8:15</span>
+          <span class="event-col">Rec1</span>
+          <span class="dress-col"></span>
+          <ol class="rehearsal-list">
+            <li>Warm Up</li>
+            <li>City of God</li>
+            <li>You Are Near</li>
+            <li>Hymn to Christ the King</li>
+            <li>Psalm / Alleluia - 33rd Sunday</li>
+            <li>Awaken me O God</li>
+            <li>My Soul in Stillness Waits</li>
+            <li>Star of Advent</li>
+            <li>Waiting in Silence</li>
+            <li>Maranatha</li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. BOTTOM SECTION: ARCHIVE TRACKS -->
-  <section id="archive-tracks-section">
+  <!-- 3. CURRENT SONGS TO WORK ON -->
+  <section class="page-section" id="current-tracks-section">
+    <div class="section-card">
+      <h2 class="section-card-title">Current Songs to Work On</h2>
+      <div id="current-tracks-list">
+        <!-- current tracks render here automatically on page load -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ARCHIVE & TRACK SEARCH -->
+  <section class="page-section" id="archive-filter-section">
+    <div class="section-card">
+      <h2 class="section-card-title">Archive &amp; Track Search</h2>
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search track titles or composers..."
+          oninput="applyFilters()"
+          aria-label="Search track titles or composers"
+        />
+
+        <div class="filter-group" role="group" aria-label="Filter by liturgical season">
+          <span class="filter-label">SEASON:</span>
+          <button type="button" class="filter-btn season-btn active" onclick="setSeason('all', this)">All Seasons</button>
+          <button type="button" class="filter-btn season-btn" onclick="setSeason('Ordinary Time', this)">Ordinary Time</button>
+          <button type="button" class="filter-btn season-btn" onclick="setSeason('Advent', this)">Advent</button>
+          <button type="button" class="filter-btn season-btn" onclick="setSeason('Christmas', this)">Christmas</button>
+          <button type="button" class="filter-btn season-btn" onclick="setSeason('Lent/Easter', this)">Lent/Easter</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter by voice part">
+          <span class="filter-label">VOICE:</span>
+          <button type="button" class="filter-btn voice-btn active" onclick="setVoice('all', this)">All</button>
+          <button type="button" class="filter-btn voice-btn" onclick="setVoice('soprano', this)">Soprano</button>
+          <button type="button" class="filter-btn voice-btn" onclick="setVoice('alto', this)">Alto</button>
+          <button type="button" class="filter-btn voice-btn" onclick="setVoice('tenor', this)">Tenor</button>
+          <button type="button" class="filter-btn voice-btn" onclick="setVoice('bass', this)">Bass</button>
+          <button type="button" class="filter-btn voice-btn" onclick="setVoice('full', this)">Full / Instrumental</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ARCHIVE TRACKS LIST (Unbordered Container) -->
+  <section class="page-section" id="archive-tracks-section">
     <div id="archive-tracks-list">
       <!-- Archive songs render here -->
     </div>
   </section>
-
-</main>
 
 </body>
 </html>
