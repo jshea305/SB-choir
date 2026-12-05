@@ -1,6 +1,22 @@
 // Important Dates
 const IMPORTANT_DATES_CSV_URL =
-  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRyPR_0QA3RtGI1VPH_loJ526rdyCtWnceMTfKJjZN2F6KMVG0QEXIYnoavEcbKRXLOeDQwYR39ID-/pub?output=csv';
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRyPR_0QA3RtGI1VPH_loJ526rdyCtWnceMTfKJjZN2F6KMVG0QEXIYnoavEcbKRXLOeDQwYR39ID-/pub?gid=186472925&single=true&output=csv';
+
+function parseDatesCSV(text) {
+  return text.trim().split(/\r?\n/).map(line => {
+    const cells = [];
+    let cur = '', inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { cells.push(cur); cur = ''; }
+      else { cur += ch; }
+    }
+    cells.push(cur);
+    return cells;
+  });
+}
 
 async function loadImportantDates() {
   const container = document.getElementById('important-dates-list');
@@ -9,7 +25,7 @@ async function loadImportantDates() {
   try {
     const response = await fetch(IMPORTANT_DATES_CSV_URL + '&v=' + Date.now());
     const csvText = await response.text();
-    const rows = parseCSV(csvText).slice(1); // Skip Row 1 header
+    const rows = parseDatesCSV(csvText).slice(1); // Skip Row 1 header
 
     const validRows = rows.filter(cols => (cols[0] || '').trim() || (cols[2] || '').trim());
 
@@ -35,7 +51,6 @@ async function loadImportantDates() {
       `;
     }).join('');
 
-    // Re-run past-event hiding if defined on the page
     if (typeof hidePastEvents === 'function') {
       hidePastEvents();
     }
