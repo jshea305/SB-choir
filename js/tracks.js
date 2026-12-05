@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', loadAndRenderTracks);
 
 // Important Dates
 const IMPORTANT_DATES_CSV_URL =
-  'PASTE_YOUR_IMPORTANT_DATES_CSV_URL_HERE';
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRyPR_0QA3RtGI1VPH_loJ526rdyCtWnceMTfKJjZN2F6KMVG0QEXIYnoavEcbKRXLOeDQwYR39ID-/pub?output=csv';
 
 async function loadImportantDates() {
   const container = document.getElementById('important-dates-list');
