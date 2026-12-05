@@ -1,3 +1,6 @@
+const TRACKS_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRyPR_0QA3RtGI1VPH_loJ526rdyCtWnceMTfKJjZN2F6KMVG0QEXIYnoavEcbKRXLOeDQwYR39ID-/pub?gid=333230627&single=true&output=csv';
+
 let allTracks = [];
 let currentSeason = 'all';
 let currentVoice = 'all';
@@ -9,16 +12,46 @@ function getTrackTitle(track) {
   return '';
 }
 
+// Safely parses CSV rows (handles commas inside filenames like "To You O Lord, Bass.mp3")
+function parseCSV(text) {
+  return text.trim().split(/\r?\n/).map(line => {
+    const cells = [];
+    let cur = '', inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQuotes = !inQuotes; }
+      else if (ch === ',' && !inQuotes) { cells.push(cur); cur = ''; }
+      else { cur += ch; }
+    }
+    cells.push(cur);
+    return cells;
+  });
+}
+
 async function loadAndRenderTracks() {
   try {
-    const response = await fetch('./data/tracks.json?v=' + Date.now());
-    allTracks = await response.json();
+    const response = await fetch(TRACKS_CSV_URL + '&v=' + Date.now());
+    const csvText = await response.text();
+    const rows = parseCSV(csvText).slice(1); // Skip header row (title, name, season, status, youtubeUrl)
+
+    allTracks = rows
+      .filter(cols => (cols[0] || '').trim() || (cols[1] || '').trim() || (cols[4] || '').trim())
+      .map(cols => ({
+        title: (cols[0] || '').trim(),
+        name: (cols[1] || '').trim(),
+        season: (cols[2] || '').trim(),
+        status: (cols[3] || 'archived').trim().toLowerCase(),
+        youtubeUrl: (cols[4] || '').trim()
+      }));
 
     // 1. Sort all tracks alphabetically
-   allTracks.sort((a, b) => getTrackTitle(a).localeCompare(getTrackTitle(b), undefined, { sensitivity: 'base' }));
+    allTracks.sort((a, b) =>
+      getTrackTitle(a).localeCompare(getTrackTitle(b), undefined, { sensitivity: 'base' })
+    );
 
-   // Add this log line right above line 21:
-console.log("Loaded tracks array:", allTracks); 
+    console.log("Loaded tracks from Google Sheet:", allTracks);
+
     // 2. Separate Current Rehearsal vs Archived Library
     const currentTracks = allTracks.filter(t => t.status === 'current');
     renderCurrentSection(currentTracks);
@@ -27,12 +60,11 @@ console.log("Loaded tracks array:", allTracks);
     applyFilters();
 
   } catch (err) {
-    console.error('Failed to load tracks.json:', err);
+    console.error('Failed to load Tracks from Google Sheet:', err);
   }
 }
 
 function renderCurrentSection(tracks) {
-  const header = `<h2 style="text-align: center; margin: 20px 0 10px 0; font-size: 1.3rem; font-weight: 600; color: #1e293b;">Current Songs to work on:</h2>`;
   const container = document.getElementById('current-tracks-list');
   if (!container) return;
 
@@ -41,7 +73,7 @@ function renderCurrentSection(tracks) {
     return;
   }
 
- container.innerHTML = header + tracks.map(track => renderTrackRow(track)).join('');
+  container.innerHTML = tracks.map(track => renderTrackRow(track)).join('');
 }
 
 function renderArchiveSection(tracks) {
@@ -70,7 +102,7 @@ function renderTrackRow(track) {
     `;
   } else if (track.name) {
     actionButton = `
-      <button onclick="playAudio('${track.name}')" 
+      <button onclick="playAudio('${track.name.replace(/'/g, "\\'")}')" 
               style="background: #2563eb; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
         ▶ Play
       </button>
@@ -80,7 +112,7 @@ function renderTrackRow(track) {
   return `
     <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid #f3f4f6;">
       <div>
-       <span style="font-weight: 600; color: #1f2937;">${title}${fileLabel}</span>
+        <span style="font-weight: 600; color: #1f2937;">${title}${fileLabel}</span>
         ${track.season ? `<span style="font-size: 0.75rem; font-weight: 700; color: #6b7280; margin-left: 8px; text-transform: uppercase;">(${track.season})</span>` : ''}
       </div>
       <div>
