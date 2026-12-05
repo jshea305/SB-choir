@@ -150,11 +150,11 @@ window.applyFilters = function() {
     // 1. Text Search
     const matchesSearch = !searchVal || title.includes(searchVal) || filename.includes(searchVal);
 
-    // 2. Season Filter
+   // 2. Season Filter
     let matchesSeason = true;
     if (currentSeason !== 'all') {
-      const targetSeason = currentSeason.toLowerCase().replace('/', '');
-      const trackSeasonClean = season.replace(/\s+/g, '').replace('/', '');
+      const targetSeason = currentSeason.toLowerCase().replace(/[\s/-]+/g, '');
+      const trackSeasonClean = season.replace(/[\s/-]+/g, '');
       matchesSeason = trackSeasonClean.includes(targetSeason);
     }
 
