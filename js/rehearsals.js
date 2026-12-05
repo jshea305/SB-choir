@@ -1,6 +1,6 @@
 // Weekly Choir Rehearsals
 const REHEARSALS_CSV_URL =
-'https://docs.google.com/spreadsheets/d/1cUEAjcPJKURiNO2_8gKhecEC5KCJ9H8964Yiyiw60RI/edit?gid=187419079#gid=187419079'
+  'https://docs.google.com/spreadsheets/d/e/2PACX-1vQRyPR_0QA3RtGI1VPH_loJ526rdyCtWnceMTfKJjZN2F6KMVG0QEXIYnoavEcbKRXLOeDQwYR39ID-/pub?gid=187419079&single=true&output=csv';
 
 function parseRehearsalsCSV(text) {
   return text.trim().split(/\r?\n/).map(line => {
