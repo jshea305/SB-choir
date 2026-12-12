@@ -101,10 +101,17 @@ function renderTrackRow(track) {
       </a>
     `;
   } else if (track.name) {
+    const isThisTrack = activeFileName === track.name;
+    const isPlaying = isThisTrack && activeAudio && !activeAudio.paused;
+    const label = isPlaying ? '❚❚ Pause' : (isThisTrack ? '▶ Resume' : '▶ Play');
+    const bgColor = isPlaying ? '#d97706' : '#2563eb';
+
     actionButton = `
-      <button onclick="playAudio('${track.name.replace(/'/g, "\\'")}')" 
-              style="background: #2563eb; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
-        ▶ Play
+      <button class="track-play-btn"
+              data-file="${track.name.replace(/"/g, '&quot;')}"
+              onclick="playAudio('${track.name.replace(/'/g, "\\'")}')" 
+              style="background: ${bgColor}; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 0.85rem;">
+        ${label}
       </button>
     `;
   }
@@ -150,7 +157,7 @@ window.applyFilters = function() {
     // 1. Text Search
     const matchesSearch = !searchVal || title.includes(searchVal) || filename.includes(searchVal);
 
-   // 2. Season Filter
+    // 2. Season Filter
     let matchesSeason = true;
     if (currentSeason !== 'all') {
       const targetSeason = currentSeason.toLowerCase().replace(/[\s/-]+/g, '');
@@ -174,14 +181,56 @@ window.applyFilters = function() {
   renderArchiveSection(filtered);
 };
 
-// HTML5 Audio playback helper
+// HTML5 Audio playback helper with Play / Pause / Resume
 let activeAudio = null;
+let activeFileName = null;
+
+function syncTrackButtons() {
+  document.querySelectorAll('.track-play-btn').forEach(btn => {
+    const file = btn.getAttribute('data-file');
+    if (file === activeFileName && activeAudio) {
+      if (!activeAudio.paused) {
+        btn.textContent = '❚❚ Pause';
+        btn.style.background = '#d97706'; // Amber while playing
+      } else {
+        btn.textContent = '▶ Resume';
+        btn.style.background = '#2563eb'; // Blue when paused
+      }
+    } else {
+      btn.textContent = '▶ Play';
+      btn.style.background = '#2563eb';
+    }
+  });
+}
+
 window.playAudio = function(fileName) {
+  // Clicking the currently loaded track toggles Pause / Resume
+  if (activeAudio && activeFileName === fileName) {
+    if (activeAudio.paused) {
+      activeAudio.play().catch(e => console.error("Audio playback error:", e));
+    } else {
+      activeAudio.pause();
+    }
+    syncTrackButtons();
+    return;
+  }
+
+  // Switching to a different track stops the old one and starts the new one
   if (activeAudio) {
     activeAudio.pause();
   }
+
+  activeFileName = fileName;
   activeAudio = new Audio('./Media/' + encodeURIComponent(fileName));
-  activeAudio.play().catch(e => console.error("Audio playback error:", e));
+
+  activeAudio.addEventListener('ended', () => {
+    activeFileName = null;
+    syncTrackButtons();
+  });
+
+  activeAudio.play()
+    .then(syncTrackButtons)
+    .catch(e => console.error("Audio playback error:", e));
 };
 
 document.addEventListener('DOMContentLoaded', loadAndRenderTracks);
